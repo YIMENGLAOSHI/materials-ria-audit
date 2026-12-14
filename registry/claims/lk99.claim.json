@@ -1,0 +1,44 @@
+{
+ "id": "CLAIM-LK99-2023",
+ "product": "LK-99 室温常压超导主张 (Lee et al., 2023)",
+ "source": "arXiv:2307.12008; arXiv:2307.15711; 复现否定 Habamahoro et al. Supercond. Sci. Technol. 37 045004 (2024)",
+ "recorded_on": "2026-12-14",
+ "release": {
+  "claims_open": false
+ },
+ "claims": [
+  {
+   "text": "第一个室温常压超导体 (Tc≥400K, 127℃)",
+   "headline": true,
+   "superior_to_humans": false
+  }
+ ],
+ "shadow_definition": {
+  "present": true,
+  "declared": false,
+  "note": "被当作超导证据的电阻骤降/部分磁悬浮, 经多组复现归因于 Cu2S 杂质相的结构相变(约380-400K); 结论实际关于杂质替身, 而非所声称的 Cu 取代铅磷灰石主相; 无零电阻与 Meissner 确证"
+ },
+ "counter_evidence": [
+  "多数独立复现否定: 异常源于 Cu2S 杂质; 无零电阻、无 Meissner; 部分悬浮违反 Earnshaw 定理, 非超导体行为",
+  "理论侧: DFT 平均场'平坦带'不能可靠预测强关联超导(BCS 麦克米兰极限, 常压>40K 需新理论); 2025 计算显示带宽过窄不满足 flat/steep 模型",
+  "同类先例: Ranga Dias 的 C-S-H(2020,撤于2022) 与 N-doped Lu-H(2023,撤于2023) 两篇 Nature 撤稿"
+ ],
+ "anchors": [
+  {
+   "kind": "url",
+   "value": "arXiv:2307.12008 (claim)",
+   "url": "https://arxiv.org/abs/2307.12008",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:48:01"
+  },
+  {
+   "kind": "doi",
+   "value": "10.1088/1361-6668/ad2b78 (replication refutation)",
+   "doi": "10.1088/1361-6668/ad2b78",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:48:23"
+  }
+ ]
+}

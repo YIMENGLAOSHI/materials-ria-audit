@@ -1,0 +1,67 @@
+{
+ "id": "CLAIM-MATBENCH-METRICFLIP-2026",
+ "product": "Matbench v0.1 classification leaderboard — 'ROC-AUC' metric",
+ "source": "materialsproject/matbench README note; issues #137, #181; matbench.materialsproject.org",
+ "recorded_on": "2026-12-14",
+ "release": {
+  "claims_open": true,
+  "code_url": "https://github.com/materialsproject/matbench",
+  "license": "BSD-3-Clause"
+ },
+ "evaluation": {
+  "leakage_screening": {
+   "declared": true,
+   "scope": "固定 train/val/test 划分"
+  }
+ },
+ "claims": [
+  {
+   "text": "分类任务以 ROC-AUC 报告并排序",
+   "headline": true,
+   "public_benchmark_avg": null,
+   "margin_ablation": null
+  }
+ ],
+ "metric_flip": {
+  "claimed_metric": "ROC-AUC",
+  "actual_metric": "balanced_accuracy@threshold0.5",
+  "declared": true,
+  "note": "维护者已在 README 与 issue #137/#181 披露, 未来计分已修复, 但历史榜分数未重算 → residual gap",
+  "direction": "低估提供概率的提交; 榜上排序可能与真 ROC-AUC 翻转"
+ },
+ "residual_gap": "历史 v0.1 分类榜(expt_is_metal/glass/metallicity)排序未重算, 遗留影响待逐提交复算",
+ "anchors": [
+  {
+   "kind": "url",
+   "value": "matbench repo",
+   "url": "https://github.com/materialsproject/matbench",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:47:52"
+  },
+  {
+   "kind": "url",
+   "value": "matbench issue #137",
+   "url": "https://github.com/materialsproject/matbench/issues/137",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:47:53"
+  },
+  {
+   "kind": "url",
+   "value": "matbench issue #181",
+   "url": "https://github.com/materialsproject/matbench/issues/181",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:47:55"
+  },
+  {
+   "kind": "url",
+   "value": "matbench leaderboard",
+   "url": "https://matbench.materialsproject.org/",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:47:55"
+  }
+ ]
+}

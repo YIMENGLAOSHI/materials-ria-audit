@@ -1,0 +1,82 @@
+{
+ "id": "CLAIM-KAIROS-PROPHET-2026",
+ "product": "开物纪 Kairos Materials Prophet (材料基础模型)",
+ "source": "公众号 2026-09-20; kairosmaterials.com/papers/Prophet.pdf; github.com/kairosmaterial/prophet; huggingface.co/kairosmaterial/prophet",
+ "recorded_on": "2026-12-14",
+ "release": {
+  "claims_open": true,
+  "code_url": "https://github.com/kairosmaterial/prophet",
+  "weights_url": "https://huggingface.co/kairosmaterial/prophet",
+  "license": null,
+  "license_file_present": false,
+  "note": "称代码与'科研预览'权重公开"
+ },
+ "evaluation": {
+  "leakage_screening": {
+   "declared": false,
+   "scope": "宣称 ELEMENTA 训练集与某近200万'未见组成'OOD 测试分离; 但未声明 ELEMENTA(2.1亿) 与 Matbench Discovery 测试集(含 WBM)的重叠筛查"
+  }
+ },
+ "claims": [
+  {
+   "text": "Prophet-OAME-MBD 以 CPS 0.912 登顶 Matbench Discovery 综合榜第一",
+   "headline": true,
+   "public_benchmark_avg": {
+    "n_benchmarks": "composite(CPS)",
+    "score": 0.912,
+    "basis": "leaderboard + vendor"
+   },
+   "margin_ablation": null
+  },
+  {
+   "text": "近200万训练集未见组成测试中能量误差较对照最优降 56.6%; 103 材料热导率误差降约 62%",
+   "headline": true,
+   "public_benchmark_avg": null,
+   "margin_ablation": null
+  }
+ ],
+ "model_transparency": {
+  "model_drives_claim": true,
+  "spec_reproducible": false,
+  "third_party_check": false,
+  "note": "仅'科研预览'权重 + Tech Report; 完整可复算规格/训练数据 ELEMENTA 未全量公开"
+ },
+ "counter_evidence": [
+  "CPS 0.912 与第二名 0.908 差距极小(<0.5%), 榜单为持续更新的自评/相对排名, 非独立复现",
+  "'降 56.6%/62%' 为厂商自报, 对照与协议见其 Tech Report, 同行评审状态未明"
+ ],
+ "anchors": [
+  {
+   "kind": "url",
+   "value": "Prophet Tech Report PDF",
+   "url": "https://www.kairosmaterials.com/papers/Prophet.pdf",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:47:56"
+  },
+  {
+   "kind": "url",
+   "value": "Prophet GitHub",
+   "url": "https://github.com/kairosmaterial/prophet",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:47:57"
+  },
+  {
+   "kind": "url",
+   "value": "Prophet HuggingFace",
+   "url": "https://huggingface.co/kairosmaterial/prophet",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:47:57"
+  },
+  {
+   "kind": "url",
+   "value": "Matbench Discovery leaderboard",
+   "url": "https://matbench-discovery.materialsproject.org/",
+   "verified": true,
+   "http_status": 200,
+   "checked_at": "2026-12-14T11:48:00"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+# materials-ria-audit
+
+用**确定性、可复算、零依赖**的判据，审计材料科学里的公开主张与 GitHub 仓库——把 TOE-SYLVA 形式化审计中提炼的"替身对象 / 前提偷渡"教训，外推到材料榜单与超导主张。隶属 RIA（Research Integrity Assessment）研究线，与 `evidence-schema` 判据组同构并扩展。
+
+## 判据（`tools/claims_check.py`）
+继承自 evidence-schema 的 8 条（ANCHOR / HEADLINE / BENCHLEAK / ENDPOINT / LICENSE / COUNTERFACTUAL / REGSTATUS / MODELTRANSPARENCY），**新增 2 条面向材料**：
+
+| 判据 | 形式化 | 一手锚点 |
+|---|---|---|
+| **RIA-J-SHADOWDEF** 替身对象/定义 | `present ∧ ¬declared ⇒ DEFECT` | TOE-SYLVA `riemannZeta`；LK-99 Cu₂S 杂质 |
+| **RIA-J-METRICFLIP** 替身指标 | `claimed ≠ actual ∧ ¬declared ⇒ DEFECT` | Matbench 分类榜 ROC-AUC=阈值BA（已披露→正控） |
+
+## 三个入手案例（均已核验锚点 + 跑判据）
+| 案例 | 锚点 | 判据命中 |
+|---|---|---|
+| **A. Matbench 指标翻转** | 4/4 HTTP 200 | flags=0（已披露=正控）；residual gap=历史未重算 |
+| **B. Kairos Prophet「登顶」** | 4/4 HTTP 200 | flags=3：BENCHLEAK + LICENSE + MODELTRANSPARENCY |
+| **C. LK-99 / Dias 超导** | 2/2 HTTP 200 | flags=1：SHADOWDEF（杂质替身） |
+
+复算演示（`experiments/matbench/recompute.py --selfdemo`）：概率型 A 真 ROC-AUC=1.0 却因阈值 BA=0.5 被压到第 2 → **排名位移**。
+
+## 运行
+```
+python tools/claims_check.py selftest
+python tools/url_verify.py registry/claims/*.json
+python tools/claims_check.py check registry/claims/*.json
+python experiments/matbench/recompute.py --selfdemo
+python -m pytest tests -q
+```
+
+## 新颖性与诚实边界
+- **不宣称首创**分层形式化保障：外部已有约定集 `math-commons/formalization-assurance`（FA-F1 错对象 / FA-F2 空虚）。本仓差异在**第三方对抗复算 + 跨域 + 反证即重算 + 审计其自我审计**。
+- 判据只判**披露 / 主张-证据一致性**，不判**效果真伪**。Matbench/Prophet 可能是优秀成果；本审计关注可核验性披露，非否定其价值。
+- 全程只读 + 本地复算，**不修改任何第三方仓库、不合并任何外部 PR**。
+
+## 目录
+```
+tools/         claims_check.py, url_verify.py
+registry/      criteria.json, claims/*.json
+experiments/   matbench/ prophet/ lk99/
+tests/         test_criteria.py
+```
