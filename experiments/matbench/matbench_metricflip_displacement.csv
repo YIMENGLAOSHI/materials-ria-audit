@@ -1,0 +1,15 @@
+task,submission,mean_rocauc,mean_BA,metric_type,rank_by_reported_rocauc,rank_by_comparable_BA,rank_shift
+matbench_expt_is_metal,matbench_v0.1_XStack,0.985,0.9433,probability(rocauc>BA),1,1,0
+matbench_expt_is_metal,matbench_v0.1_AlchemBERT,0.9596,0.8917,probability(rocauc>BA),2,3,1
+matbench_expt_is_metal,matbench_v0.1_automatminer_expressv2020,0.9209,0.9209,hard-label(rocauc=BA),3,2,-1
+matbench_glass,matbench_v0.1_XStack,0.9608,0.8731,probability(rocauc>BA),1,1,0
+matbench_glass,matbench_v0.1_AlchemBERT,0.8833,0.7702,probability(rocauc>BA),2,3,1
+matbench_glass,matbench_v0.1_automatminer_expressv2020,0.8607,0.8607,hard-label(rocauc=BA),3,2,-1
+matbench_mp_is_metal,matbench_v0.1_AlchemBERT,0.9551,0.886,probability(rocauc>BA),1,8,7
+matbench_mp_is_metal,matbench_v0.1_cgcnnv2019,0.952,0.952,hard-label(rocauc=BA),2,1,-1
+matbench_mp_is_metal,matbench_v0.1_alignn,0.9128,0.9128,hard-label(rocauc=BA),3,2,-1
+matbench_mp_is_metal,matbench_v0.1_automatminer_expressv2020,0.9093,0.9093,hard-label(rocauc=BA),4,3,-1
+matbench_mp_is_metal,matbench_v0.1_alignn_v2.0,0.9042,0.9042,hard-label(rocauc=BA),5,4,-1
+matbench_mp_is_metal,matbench_v0.1_DimeNetPP_kgcnn_v2.1.0,0.9032,0.9032,hard-label(rocauc=BA),6,5,-1
+matbench_mp_is_metal,matbench_v0.1_MegNet_kgcnn_v2.1.0,0.9021,0.9021,hard-label(rocauc=BA),7,6,-1
+matbench_mp_is_metal,matbench_v0.1_SchNet_kgcnn_v2.1.0,0.8907,0.8907,hard-label(rocauc=BA),8,7,-1

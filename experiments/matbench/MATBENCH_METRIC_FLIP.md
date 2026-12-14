@@ -42,8 +42,19 @@ python experiments/matbench/recompute_real.py <alignn_results.json.gz>
 （产物需从 matbench 仓库按清单 SHA256 取回；本仓不镜像大文件。）
 
 ## 跨提交系统验证（非单例）
-`sweep_real.py` 对 5 个不同模型家族的历史提交（`alignn`、`alignn_v2.0`、`cgcnnv2019`、`MegNet_kgcnn`、`DimeNetPP_kgcnn`）在 `matbench_mp_is_metal` 上逐 fold 核验：
+`sweep_real.py` 覆盖 **9 个提交 × 3 个分类任务（mp_is_metal / expt_is_metal / glass）× 5 fold = 70 行**：
+- **45/70** 行 `rocauc` == `balanced_accuracy`（硬标签提交：alignn、alignn_v2.0、cgcnn、MegNet、DimeNetPP、SchNet、automatminer）→ 榜上"ROC-AUC"就是阈值 BA。
+- **25/70** 行 `rocauc` ≠ `BA`（概率型提交：AlchemBERT、XStack）→ 报的是真概率 ROC-AUC，明显高于其 BA。
 
-**25/25 fold-rows 全部 `rocauc` == `balanced_accuracy`（Δ ≤ 1e-16）** → 硬标签"ROC-AUC=BA"是**系统性**现象，非个别提交。明细见 `matbench_metricflip_real.csv`。
+**同一榜混用两种口径 → 排名失真**（`matbench_metricflip_displacement.csv`，5-fold 均值）：
 
-诚实边界：本轮命中的是 `mp_is_metal`（这些提交产物含该分类任务）；`expt_is_metal`/`glass` 需对应提交产物在库时再纳入。真概率 ROC-AUC 对硬标签提交不可得，故此处量化的是"标称=实算"的替身性，而非跨提交的排名位移（后者需概率型提交对照）。
+| task | submission | 榜上 mean_rocauc | mean_BA | rank_rocauc | rank_BA | 位移 |
+|---|---|---|---|---|---|---|
+| mp_is_metal | AlchemBERT（概率型） | 0.9551 | 0.8860 | **1** | **8** | **+7** |
+| mp_is_metal | cgcnnv2019（硬标签） | 0.9520 | 0.9520 | 2 | 1 | −1 |
+| expt_is_metal | automatminer（硬标签） | 0.9209 | 0.9209 | 3 | 2 | −1 |
+| glass | AlchemBERT（概率型） | 0.8833 | 0.7702 | 2 | 3 | +1 |
+
+→ 最极端：`mp_is_metal` 上概率型 AlchemBERT 凭"ROC-AUC"高居第 1，但按可比口径 BA 实为**垫底（第 8）**，位移 **+7**。这正是 Matbench 维护者加"概率门"并承认历史未重算的实质风险——**替身指标直接改变榜单名次**。
+
+诚实边界：位移以"榜上报告 rocauc"vs"全体可比的 BA"两口径排名之差衡量；硬标签提交的真概率 ROC-AUC 不可得，故未把所有人放到真 ROC-AUC 上比（那会需要重训取概率）。数据与脚本见 `matbench_metricflip_real.csv` / `matbench_metricflip_displacement.csv` / `sweep_real.py`。
