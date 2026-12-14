@@ -62,3 +62,13 @@ tests/         test_criteria.py, test_recheck.py
 - **复检通过** → 自动关闭遗留 issue（自愈）。
 
 `recheck.py` 与 `url_verify.py` 共用同一 `probe()` 实现（单一探测事实源）；写盘仅 `--commit` 走维护者 PR，cron 的 `--check` 不改图谱，杜绝自动提交回环。全部 `verified/http_status/checked_at` 由工具机器填写，遵守 generate-don't-author。
+发现 dead/overdue 时，除开 `anchor-drift` issue 外，若配置了仓库 secret `ANCHOR_WEBHOOK_URL` 则同时推送 webhook（兼容钉钉自定义机器人与通用 `{text}`），未配置则自动跳过（inert）。
+
+## L0 · 可复现审计回执（`claims_check.py receipt`）
+把一条主张的判据结果连同**运行语境**（本仓权威图谱 anchors + criteria 的 sha256、引擎版本）固化成带 `core_sha256` 的回执。任何人拿同一主张记录 + 同一图谱/判据，可重算出**逐字节一致**的 core，从而核验"这些 flag 确由此套已验证锚点得出"。回执核心逻辑在 ria-lint（单一事实源），本仓注入自己的图谱 provenance。
+
+```
+pip install "ria-lint==0.5.0"
+python tools/claims_check.py receipt registry/claims/*.json   # 输出含 core_sha256 的回执
+```
+实测：LK-99→SHADOWDEF，anchors_sha256/criteria_sha256 与下游镜像同值（982bef…/c7ef6f…），重复运行 core 一致。
