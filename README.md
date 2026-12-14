@@ -21,7 +21,7 @@
 
 ## 运行
 ```
-pip install "ria-lint==0.4.0"  # 判据引擎单一事实源
+pip install "ria-lint==0.5.0"  # 判据引擎单一事实源
 python tools/claims_check.py selftest
 python tools/url_verify.py registry/claims/*.json
 python tools/claims_check.py check registry/claims/*.json
