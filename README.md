@@ -25,6 +25,7 @@ python tools/claims_check.py selftest
 python tools/url_verify.py registry/claims/*.json
 python tools/claims_check.py check registry/claims/*.json
 python experiments/matbench/recompute.py --selfdemo
+python tools/recheck.py --check            # 实时复验 url/doi, 报 dead/overdue (CI 安全, 不写盘)
 python -m pytest tests -q
 ```
 
@@ -35,17 +36,25 @@ python -m pytest tests -q
 
 ## 目录
 ```
-tools/         claims_check.py, url_verify.py, anchor_lookup.py
+tools/         claims_check.py, url_verify.py, anchor_lookup.py, recheck.py
 registry/      criteria.json, anchors.json (L0 已验证锚点图谱), claims/*.json
 experiments/   matbench/ prophet/ lk99/
-tests/         test_criteria.py
+tests/         test_criteria.py, test_recheck.py
 ```
 
 ## L0 · 已验证锚点图谱（`registry/anchors.json`）
 把每条已核验的 DOI/URL/指标/公理固化为可查询节点（`verified/http_status/checked_at/来源/结论`），
-让后续任何主张都能对着这张图秒判真伪——这是"堆成果"变"长能力"的地基砖。当前 **23 节点 / 5 组**
+让后续任何主张都能对着这张图秒判真伪——这是"堆成果"变"长能力"的地基砖。当前 **25 节点 / 5 组**
 （Matbench、Kairos Prophet、LK-99、PROCOVA、TOE-SYLVA）：15 个 url/doi 全 HTTP 200 机器核验，
 8 个 metric/axiom/commit/finding 记录复算方法（SHA256/逐字源码/计数脚本）。
 复现：`python tools/url_verify.py registry/anchors.json`。
 
 **查询与版本化**：`python tools/anchor_lookup.py <子串>` 或 `--resolve <URL/DOI>` 返回节点状态与结论（含 `stale` 过期标记，默认 url/doi 180 天重验）。`claims_check.py` 的 **RIA-J-ANCHOR** 已接该图谱：记录自带 `verified` 为空时自动回查 L0 状态（单一事实源）。当前 **25 节点**（含 TOE-SYLVA 51 身份冲突、RP-SW-LEAN 证书 6/8 缺口）。
+
+## L0 · 自维护（`tools/recheck.py` + `.github/workflows/recheck.yml`）
+地基不能只靠人工复验。**每月 1 日 GitHub Action** 对全部 url/doi 节点实时复探并核对 `recheck_after`：
+- **dead（404/410）或 overdue（超期）** → 自动开/更新带 `anchor-drift` 标签的 issue，逐节点列出。
+- **unreachable（网络抖动）** → 记 `unreachable` 不阻断、不误报（CI 无网时退出码仍 0）。
+- **复检通过** → 自动关闭遗留 issue（自愈）。
+
+`recheck.py` 与 `url_verify.py` 共用同一 `probe()` 实现（单一探测事实源）；写盘仅 `--commit` 走维护者 PR，cron 的 `--check` 不改图谱，杜绝自动提交回环。全部 `verified/http_status/checked_at` 由工具机器填写，遵守 generate-don't-author。

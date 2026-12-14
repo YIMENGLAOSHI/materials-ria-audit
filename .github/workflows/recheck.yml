@@ -1,0 +1,80 @@
+name: Anchor Recheck
+on:
+  schedule:
+    - cron: '0 8 1 * *'   # 每月 1 日 08:00 UTC 复检 url/doi 锚点
+  workflow_dispatch: {}    # 允许手动触发
+permissions:
+  contents: read
+  issues: write
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: recheck anchors (live)
+        continue-on-error: true
+        run: python tools/recheck.py --check --json recheck_report.json
+      - name: upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recheck-report
+          path: recheck_report.json
+          if-no-files-found: warn
+      - name: evaluate drift
+        id: drift
+        run: |
+          python - <<'PY'
+          import json, os
+          out = os.environ.get('GITHUB_OUTPUT', '')
+          try:
+              d = json.load(open('recheck_report.json', encoding='utf-8'))
+          except FileNotFoundError:
+              d = None
+          dead = d.get('dead_ids', []) if d else []
+          od = d.get('overdue_ids', []) if d else []
+          un = d.get('unreachable_ids', []) if d else []
+          drift = bool(dead or od)
+          if drift:
+              checked = {c['id']: c for c in d.get('checked', [])}
+              L = ["# L0 锚点图谱漂移", "",
+                   f"dead={len(dead)} · overdue={len(od)} · unreachable={len(un)}(网络抖动, 不阻断)", ""]
+              def blk(t, ids):
+                  L.append(f"## {t}")
+                  for i in ids:
+                      c = checked.get(i, {})
+                      L.append(f"- `{i}` [{c.get('group')}] http={c.get('http_status')} {c.get('url')}")
+                  L.append("")
+              if dead: blk("失效 (404/410)", dead)
+              if od: blk("过期 (超 recheck_after)", od)
+              L.append(f"---\n由 `tools/recheck.py` 自动核验生成 (generate-don't-author)。 "
+                       f"graph_version={d.get('graph_version')} · {d.get('generated_at')}")
+              open('drift_body.md', 'w', encoding='utf-8').write("\n".join(L))
+          if out:
+              with open(out, 'a', encoding='utf-8') as f:
+                  f.write(f"drift={'true' if drift else 'false'}\n")
+          print(f"drift={drift} dead={len(dead)} overdue={len(od)} unreachable={len(un)}")
+          PY
+      - name: sync drift issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LABEL="anchor-drift"
+          TITLE="L0 anchor graph drift"
+          drift='${{ steps.drift.outputs.drift }}'
+          existing=$(gh issue list --label "$LABEL" --state open --json number --jq '.[0].number // empty')
+          if [ "$drift" = "true" ]; then
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body-file drift_body.md
+            else
+              gh issue create --title "$TITLE" --label "$LABEL" --body-file drift_body.md
+            fi
+          else
+            if [ -n "$existing" ]; then
+              gh issue close "$existing" --comment "复检通过, 无 dead/overdue。自动关闭。"
+            fi
+          fi
