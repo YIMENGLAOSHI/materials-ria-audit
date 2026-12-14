@@ -13,7 +13,7 @@
 ## 三个入手案例（均已核验锚点 + 跑判据）
 | 案例 | 锚点 | 判据命中 |
 |---|---|---|
-| **A. Matbench 指标翻转** | 4/4 HTTP 200 | flags=0（已披露=正控）；residual gap=历史未重算 |
+| **A. Matbench 指标翻转** | 4/4 HTTP 200 | flags=0（已披露=正控）；**真实提交产物复算**：`matbench_mp_is_metal` 全 5 fold `rocauc`≡`balanced_accuracy`（Δ≤1e-16，SHA256 校验） |
 | **B. Kairos Prophet「登顶」** | 4/4 HTTP 200 | flags=3：BENCHLEAK + LICENSE + MODELTRANSPARENCY |
 | **C. LK-99 / Dias 超导** | 2/2 HTTP 200 | flags=1：SHADOWDEF（杂质替身） |
 

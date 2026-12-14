@@ -16,3 +16,27 @@
 **residual gap**：披露≠修复历史——v0.1 三个分类任务历史榜未重算。下一步可拉各提交原始概率，用 `recompute.py IN.json --csv OUT.csv` 逐模型量化真实排名位移。
 
 **与 TOE 连接**：标称 ROC-AUC、实为 BA = **替身指标**，同构于 TOE-SYLVA 的替身定义（结论只关于替身对象）→ 固化为本仓 `RIA-J-METRICFLIP` / `RIA-J-SHADOWDEF`。
+
+## 真实数据复算（A 深做，非合成）
+从 matbench 仓库 `scripts/historical_classification_submissions.json` 清单取一条历史提交产物（2026-11-10 "概率门" 之前、硬标签提交）：
+- 产物：`benchmarks/matbench_v0.1_alignn_v2.0/results.json.gz`，**SHA256 校验通过**（`dcd7f541…c4fce`，与清单一致），PR #370，datestamp 2026.09.21。
+- 清单 metric_policy 原文："*Verify legacy cached rocauc against BA; probability ROC AUC remains unavailable.*"
+
+`recompute_real.py` 对 `matbench_mp_is_metal` 逐 fold 比较缓存 `rocauc` 与 `balanced_accuracy`：
+
+| fold | accuracy | balanced_acc | rocauc | \|rocauc−BA\| |
+|---|---|---|---|---|
+| 0 | 0.911134 | 0.907031 | 0.907031 | 0 |
+| 1 | 0.904538 | 0.901444 | 0.901444 | 0 |
+| 2 | 0.909768 | 0.907235 | 0.907235 | 0 |
+| 3 | 0.906936 | 0.901633 | 0.901633 | 1e-16 |
+| 4 | 0.905617 | 0.903785 | 0.903785 | 0 |
+
+→ **全 5 fold `rocauc` 与 `balanced_accuracy` 逐位相等**（Δ≤1e-16）：榜上"ROC-AUC"就是阈值化平衡准确率，真概率 ROC-AUC 因提交为硬标签而不可得。这是**真实 Matbench 数据**上的指标翻转实证，非合成演示。
+
+**复现**：
+```
+python tools/url_verify.py registry/claims/matbench-metricflip.claim.json
+python experiments/matbench/recompute_real.py <alignn_results.json.gz>
+```
+（产物需从 matbench 仓库按清单 SHA256 取回；本仓不镜像大文件。）
