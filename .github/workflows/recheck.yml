@@ -37,11 +37,22 @@ jobs:
           dead = d.get('dead_ids', []) if d else []
           od = d.get('overdue_ids', []) if d else []
           un = d.get('unreachable_ids', []) if d else []
-          drift = bool(dead or od)
+          # receipt staleness/corruption (pure stdlib; reads recheck_report.json dead ids too)
+          stale = []
+          corrupted = []
+          try:
+              import sys as _sys; _sys.path.insert(0, 'tools')
+              import receipt_check as _rchk
+              _r = _rchk.check(report_path='recheck_report.json')
+              stale = _r.get('stale', []); corrupted = _r.get('corrupted', [])
+          except Exception as e:
+              print('receipt_check skipped:', e)
+          drift = bool(dead or od or stale or corrupted)
           if drift:
               checked = {c['id']: c for c in d.get('checked', [])}
               L = ["# L0 锚点图谱漂移", "",
-                   f"dead={len(dead)} · overdue={len(od)} · unreachable={len(un)}(网络抖动, 不阻断)", ""]
+                   f"dead={len(dead)} · overdue={len(od)} · unreachable={len(un)}(网络抖动, 不阻断)"
+                   f" · stale_receipts={len(stale)} · corrupted={len(corrupted)}", ""]
               def blk(t, ids):
                   L.append(f"## {t}")
                   for i in ids:
@@ -50,7 +61,17 @@ jobs:
                   L.append("")
               if dead: blk("失效 (404/410)", dead)
               if od: blk("过期 (超 recheck_after)", od)
-              L.append(f"---\n由 `tools/recheck.py` 自动核验生成 (generate-don't-author)。 "
+              if stale:
+                  L.append("## 回执失效 (依赖锚点已死)")
+                  for s in stale:
+                      L.append(f"- `{s['id']}` — {s['reason']}")
+                  L.append("")
+              if corrupted:
+                  L.append("## 回执损坏")
+                  for c in corrupted:
+                      L.append(f"- `{c}` (audit_core_sha256 非合法 64-hex)")
+                  L.append("")
+              L.append(f"---\n由 `tools/recheck.py` + `tools/receipt_check.py` 自动核验生成 (generate-don't-author)。 "
                        f"graph_version={d.get('graph_version')} · {d.get('generated_at')}")
               open('drift_body.md', 'w', encoding='utf-8').write("\n".join(L))
           if out:

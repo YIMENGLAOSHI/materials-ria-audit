@@ -682,7 +682,12 @@
    "http_status": null,
    "checked_at": "2026-12-14T00:00:00",
    "recheck_after": null,
-   "supersedes": null
+   "supersedes": null,
+   "depends_on": [
+    "10.1038/nature16522",
+    "10.1038/s41567-021-01198-z",
+    "10.1038/s41524-025-01725-z"
+   ]
   },
   {
    "id": "vcav-nbse2-2026",
@@ -754,7 +759,11 @@
    "http_status": null,
    "checked_at": "2026-12-14T00:00:00",
    "recheck_after": null,
-   "supersedes": null
+   "supersedes": null,
+   "depends_on": [
+    "10.1038/s41586-026-11037-x",
+    "10.1063/5.0231202"
+   ]
   }
  ],
  "schema_version": "0.5",
