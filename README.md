@@ -35,7 +35,7 @@ python -m pytest tests -q
 
 ## 目录
 ```
-tools/         claims_check.py, url_verify.py
+tools/         claims_check.py, url_verify.py, anchor_lookup.py
 registry/      criteria.json, anchors.json (L0 已验证锚点图谱), claims/*.json
 experiments/   matbench/ prophet/ lk99/
 tests/         test_criteria.py
@@ -47,3 +47,5 @@ tests/         test_criteria.py
 （Matbench、Kairos Prophet、LK-99、PROCOVA、TOE-SYLVA）：15 个 url/doi 全 HTTP 200 机器核验，
 8 个 metric/axiom/commit/finding 记录复算方法（SHA256/逐字源码/计数脚本）。
 复现：`python tools/url_verify.py registry/anchors.json`。
+
+**查询与版本化**：`python tools/anchor_lookup.py <子串>` 或 `--resolve <URL/DOI>` 返回节点状态与结论（含 `stale` 过期标记，默认 url/doi 180 天重验）。`claims_check.py` 的 **RIA-J-ANCHOR** 已接该图谱：记录自带 `verified` 为空时自动回查 L0 状态（单一事实源）。当前 **25 节点**（含 TOE-SYLVA 51 身份冲突、RP-SW-LEAN 证书 6/8 缺口）。

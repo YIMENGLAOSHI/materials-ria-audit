@@ -36,6 +36,25 @@ class CriteriaRegression(unittest.TestCase):
                "anchors": [{"kind": "url", "value": "bad", "url": "http://x", "verified": False}]}
         self.assertIn("RIA-J-ANCHOR", [f["judgment"] for f in C.audit(rec)])
 
+    def test_anchor_graph_fallback_confirms_ok(self):
+        # verified 缺省 -> 回查 L0 图谱; 图谱里该 url 为 200/verified=true -> 不报缺陷
+        import anchor_lookup as AL
+        node = AL.find("matbench-repo")[0]
+        rec = {"id": "x", "product": "p", "release": {"claims_open": False}, "claims": [],
+               "anchors": [{"kind": "url", "value": node["url"], "url": node["url"], "verified": None}]}
+        self.assertNotIn("RIA-J-ANCHOR", [f["judgment"] for f in C.audit(rec)])
+
+    def test_resolve_known(self):
+        import anchor_lookup as AL
+        self.assertIsNotNone(AL.resolve(url="https://github.com/materialsproject/matbench"))
+        self.assertIsNone(AL.resolve(url="https://nonexistent.example/zzz"))
+
+    def test_find_and_stale(self):
+        import anchor_lookup as AL
+        self.assertTrue(len(AL.find("LK-99")) >= 1)
+        self.assertTrue(AL._is_stale({"kind": "url", "checked_at": "2025-01-01T00:00:00", "recheck_after": "2025-07-01"}))
+        self.assertFalse(AL._is_stale({"kind": "url", "checked_at": "2026-12-14T00:00:00", "recheck_after": "2027-06-12"}))
+
 
 if __name__ == "__main__":
     unittest.main()

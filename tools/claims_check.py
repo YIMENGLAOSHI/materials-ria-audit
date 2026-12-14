@@ -34,12 +34,28 @@ def _iter(obj, key):
     return cur
 
 
+def _graph_status(a):
+    """L0 锚点图谱回查: 记录自带 verified 为空时, 用 registry/anchors.json 的核验状态。"""
+    try:
+        import anchor_lookup as AL
+        g = AL.resolve(url=a.get("url"), doi=a.get("doi"))
+        return g.get("verified") if g else None
+    except Exception:
+        return None
+
+
 def anchor_existence_check(r):
     out = []
     for a in r.get("anchors", []):
-        if a.get("verified") is False:
+        v = a.get("verified")
+        via_graph = False
+        if v is None:
+            v = _graph_status(a)
+            via_graph = v is not None
+        if v is False:
             out.append({"judgment": "RIA-J-ANCHOR", "claim": a.get("kind", "anchor"),
-                        "detail": "锚点不存在或核验失败：%s" % a.get("value"),
+                        "detail": "锚点不存在或核验失败：%s%s"
+                                  % (a.get("value"), "（据 L0 图谱）" if via_graph else ""),
                         "action": "修正引用或降级主张"})
     return out
 
