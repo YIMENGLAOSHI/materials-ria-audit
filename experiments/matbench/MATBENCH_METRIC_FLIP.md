@@ -40,3 +40,10 @@ python tools/url_verify.py registry/claims/matbench-metricflip.claim.json
 python experiments/matbench/recompute_real.py <alignn_results.json.gz>
 ```
 （产物需从 matbench 仓库按清单 SHA256 取回；本仓不镜像大文件。）
+
+## 跨提交系统验证（非单例）
+`sweep_real.py` 对 5 个不同模型家族的历史提交（`alignn`、`alignn_v2.0`、`cgcnnv2019`、`MegNet_kgcnn`、`DimeNetPP_kgcnn`）在 `matbench_mp_is_metal` 上逐 fold 核验：
+
+**25/25 fold-rows 全部 `rocauc` == `balanced_accuracy`（Δ ≤ 1e-16）** → 硬标签"ROC-AUC=BA"是**系统性**现象，非个别提交。明细见 `matbench_metricflip_real.csv`。
+
+诚实边界：本轮命中的是 `mp_is_metal`（这些提交产物含该分类任务）；`expt_is_metal`/`glass` 需对应提交产物在库时再纳入。真概率 ROC-AUC 对硬标签提交不可得，故此处量化的是"标称=实算"的替身性，而非跨提交的排名位移（后者需概率型提交对照）。
