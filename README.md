@@ -36,7 +36,14 @@ python -m pytest tests -q
 ## 目录
 ```
 tools/         claims_check.py, url_verify.py
-registry/      criteria.json, claims/*.json
+registry/      criteria.json, anchors.json (L0 已验证锚点图谱), claims/*.json
 experiments/   matbench/ prophet/ lk99/
 tests/         test_criteria.py
 ```
+
+## L0 · 已验证锚点图谱（`registry/anchors.json`）
+把每条已核验的 DOI/URL/指标/公理固化为可查询节点（`verified/http_status/checked_at/来源/结论`），
+让后续任何主张都能对着这张图秒判真伪——这是"堆成果"变"长能力"的地基砖。当前 **23 节点 / 5 组**
+（Matbench、Kairos Prophet、LK-99、PROCOVA、TOE-SYLVA）：15 个 url/doi 全 HTTP 200 机器核验，
+8 个 metric/axiom/commit/finding 记录复算方法（SHA256/逐字源码/计数脚本）。
+复现：`python tools/url_verify.py registry/anchors.json`。
