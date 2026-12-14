@@ -13,7 +13,7 @@ jobs:
       - name: install
         run: |
           python -m pip install --upgrade pip pytest
-          python -m pip install "ria-lint==0.5.1"
+          python -m pip install "ria-lint==0.6.0"
       - name: selftest (criteria regression)
         run: python tools/claims_check.py selftest
       - name: pytest
