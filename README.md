@@ -51,6 +51,8 @@ tests/         test_criteria.py, test_recheck.py
 
 **查询与版本化**：`python tools/anchor_lookup.py <子串>` 或 `--resolve <URL/DOI>` 返回节点状态与结论（含 `stale` 过期标记，默认 url/doi 180 天重验）。`claims_check.py` 的 **RIA-J-ANCHOR** 已接该图谱：记录自带 `verified` 为空时自动回查 L0 状态（单一事实源）。当前 **25 节点**（含 TOE-SYLVA 51 身份冲突、RP-SW-LEAN 证书 6/8 缺口）。
 
+**对外接口**：图谱已封装为独立 pip 包 [**ria-lint**](https://github.com/yimeng2026/ria-lint)（离线零依赖，含 CLI + Python API）。安装：`pip install git+https://github.com/yimeng2026/ria-lint.git`；用法：`ria-lint resolve <URL|DOI>` / `ria-lint find <Q>` / `ria-lint list` / `ria-lint meta`。姊妹仓 `evidence-schema` 通过派生镜像消费同一图谱（`tools/sync_anchors.py`）。
+
 ## L0 · 自维护（`tools/recheck.py` + `.github/workflows/recheck.yml`）
 地基不能只靠人工复验。**每月 1 日 GitHub Action** 对全部 url/doi 节点实时复探并核对 `recheck_after`：
 - **dead（404/410）或 overdue（超期）** → 自动开/更新带 `anchor-drift` 标签的 issue，逐节点列出。
