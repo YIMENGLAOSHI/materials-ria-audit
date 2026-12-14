@@ -60,6 +60,7 @@ jobs:
           PY
       - name: sync drift issue
         if: always()
+        id: issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -70,11 +71,53 @@ jobs:
           if [ "$drift" = "true" ]; then
             if [ -n "$existing" ]; then
               gh issue comment "$existing" --body-file drift_body.md
+              echo "number=$existing" >> "$GITHUB_OUTPUT"
             else
-              gh issue create --title "$TITLE" --label "$LABEL" --body-file drift_body.md
+              n=$(gh issue create --title "$TITLE" --label "$LABEL" --body-file drift_body.md | sed 's#.*/##')
+              echo "number=$n" >> "$GITHUB_OUTPUT"
             fi
           else
             if [ -n "$existing" ]; then
               gh issue close "$existing" --comment "复检通过, 无 dead/overdue。自动关闭。"
             fi
           fi
+      - name: notify webhook (optional; inert unless ANCHOR_WEBHOOK_URL secret is set)
+        if: always()
+        env:
+          WEBHOOK: ${{ secrets.ANCHOR_WEBHOOK_URL }}
+          DRIFT: ${{ steps.drift.outputs.drift }}
+          ISSUE_NUM: ${{ steps.issue.outputs.number }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then echo "no webhook secret; notification disabled"; exit 0; fi
+          if [ "$DRIFT" != "true" ]; then echo "no drift; no notification"; exit 0; fi
+          python - <<'PY'
+          import json, os, urllib.request
+          url = os.environ["WEBHOOK"]
+          try:
+              d = json.load(open("recheck_report.json", encoding="utf-8"))
+          except FileNotFoundError:
+              d = {"dead_ids": [], "overdue_ids": [], "unreachable_ids": [], "summary": {}}
+          s = d.get("summary", {})
+          msg = ("[anchor-drift] L0 图谱漂移: dead=%d overdue=%d unreachable=%d; "
+                 "dead=%s overdue=%s  issue=#%s") % (
+              s.get("dead", len(d.get("dead_ids", []))),
+              s.get("overdue", len(d.get("overdue_ids", []))),
+              s.get("unreachable", len(d.get("unreachable_ids", []))),
+              ",".join(d.get("dead_ids", [])) or "-",
+              ",".join(d.get("overdue_ids", [])) or "-",
+              os.environ.get("ISSUE_NUM") or "see repo")
+          # 兼容钉钉自定义机器人 vs 通用 webhook 两种 payload
+          import urllib.parse as up
+          host = up.urlparse(url).netloc
+          if "dingtalk" in host:
+              payload = {"msgtype": "text", "text": {"content": msg}}
+          else:
+              payload = {"text": msg, "content": msg}
+          req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                       headers={"Content-Type": "application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  print("webhook notified:", r.status)
+          except Exception as e:
+              print("webhook notify failed (non-blocking):", e)
+          PY
