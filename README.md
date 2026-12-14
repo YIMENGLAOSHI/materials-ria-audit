@@ -21,6 +21,7 @@
 
 ## 运行
 ```
+pip install "ria-lint @ git+https://github.com/yimeng2026/ria-lint.git@v0.4.0"  # 判据引擎单一事实源
 python tools/claims_check.py selftest
 python tools/url_verify.py registry/claims/*.json
 python tools/claims_check.py check registry/claims/*.json
@@ -28,6 +29,7 @@ python experiments/matbench/recompute.py --selfdemo
 python tools/recheck.py --check            # 实时复验 url/doi, 报 dead/overdue (CI 安全, 不写盘)
 python -m pytest tests -q
 ```
+> `claims_check.py` 的判据逻辑已委托给 [ria-lint](https://github.com/yimeng2026/ria-lint)（本仓保留材料案例夹具 / selftest / 权威图谱 / criteria 维护）。ANCHOR 回查注入本仓 `registry/anchors.json`。
 
 ## 新颖性与诚实边界
 - **不宣称首创**分层形式化保障：外部已有约定集 `math-commons/formalization-assurance`（FA-F1 错对象 / FA-F2 空虚）。本仓差异在**第三方对抗复算 + 跨域 + 反证即重算 + 审计其自我审计**。
