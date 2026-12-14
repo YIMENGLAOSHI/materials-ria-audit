@@ -44,12 +44,12 @@ tests/         test_criteria.py, test_recheck.py
 
 ## L0 · 已验证锚点图谱（`registry/anchors.json`）
 把每条已核验的 DOI/URL/指标/公理固化为可查询节点（`verified/http_status/checked_at/来源/结论`），
-让后续任何主张都能对着这张图秒判真伪——这是"堆成果"变"长能力"的地基砖。当前 **25 节点 / 5 组**
+让后续任何主张都能对着这张图秒判真伪——这是"堆成果"变"长能力"的地基砖。当前 **40 节点 / 6 组**
 （Matbench、Kairos Prophet、LK-99、PROCOVA、TOE-SYLVA）：15 个 url/doi 全 HTTP 200 机器核验，
 8 个 metric/axiom/commit/finding 记录复算方法（SHA256/逐字源码/计数脚本）。
 复现：`python tools/url_verify.py registry/anchors.json`。
 
-**查询与版本化**：`python tools/anchor_lookup.py <子串>` 或 `--resolve <URL/DOI>` 返回节点状态与结论（含 `stale` 过期标记，默认 url/doi 180 天重验）。`claims_check.py` 的 **RIA-J-ANCHOR** 已接该图谱：记录自带 `verified` 为空时自动回查 L0 状态（单一事实源）。当前 **25 节点**（含 TOE-SYLVA 51 身份冲突、RP-SW-LEAN 证书 6/8 缺口）。
+**查询与版本化**：`python tools/anchor_lookup.py <子串>` 或 `--resolve <URL/DOI>` 返回节点状态与结论（含 `stale` 过期标记，默认 url/doi 180 天重验）。`claims_check.py` 的 **RIA-J-ANCHOR** 已接该图谱：记录自带 `verified` 为空时自动回查 L0 状态（单一事实源）。当前 **40 节点**（TOE-SYLVA 已展开为逐条具名公理：6 个千禧问题-as-axiom + 2 既有；RP-SW-LEAN 展开 8 公理含证书缺口）。
 
 **对外接口**：图谱已封装为独立 pip 包 [**ria-lint**](https://github.com/yimeng2026/ria-lint)（离线零依赖，含 CLI + Python API）。安装：`pip install git+https://github.com/yimeng2026/ria-lint.git`；用法：`ria-lint resolve <URL|DOI>` / `ria-lint find <Q>` / `ria-lint list` / `ria-lint meta`。姊妹仓 `evidence-schema` 通过派生镜像消费同一图谱（`tools/sync_anchors.py`）。
 
