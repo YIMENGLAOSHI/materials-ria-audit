@@ -1,0 +1,62 @@
+[
+  {
+    "W": "W4385357723",
+    "doi": "10.1016/j.chphi.2023.100275",
+    "epmc_citing_D": 4,
+    "epmc_mention_M": 0,
+    "mention_rate": 0.0,
+    "method": "OR",
+    "oa_sampled": 4,
+    "oa_disclosed": 0
+  },
+  {
+    "W": "W2994854469",
+    "doi": "10.1007/s10965-019-1973-4",
+    "epmc_citing_D": 174,
+    "epmc_mention_M": 10,
+    "mention_rate": 0.05747126436781609,
+    "method": "OR",
+    "oa_sampled": 28,
+    "oa_disclosed": 0
+  },
+  {
+    "W": "W2005691193",
+    "doi": "10.1016/j.tetlet.2013.07.018",
+    "epmc_citing_D": 19,
+    "epmc_mention_M": 0,
+    "mention_rate": 0.0,
+    "method": "OR",
+    "oa_sampled": 0,
+    "oa_disclosed": 0
+  },
+  {
+    "W": "W2625904262",
+    "doi": "10.1093/hmg/ddx226",
+    "epmc_citing_D": 37,
+    "epmc_mention_M": 5,
+    "mention_rate": 0.13513513513513514,
+    "method": "OR",
+    "oa_sampled": 2,
+    "oa_disclosed": 0
+  },
+  {
+    "W": "W2922123514",
+    "doi": "10.3390/nu11030648",
+    "epmc_citing_D": 217,
+    "epmc_mention_M": 20,
+    "mention_rate": 0.09216589861751152,
+    "method": "OR",
+    "oa_sampled": 27,
+    "oa_disclosed": 3
+  },
+  {
+    "W": "W1999382524",
+    "doi": "10.1016/j.canlet.2005.11.002",
+    "epmc_citing_D": 332,
+    "epmc_mention_M": 17,
+    "mention_rate": 0.05120481927710843,
+    "method": "OR",
+    "oa_sampled": 13,
+    "oa_disclosed": 0
+  }
+]
