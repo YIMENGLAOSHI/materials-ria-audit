@@ -1,0 +1,569 @@
+{
+  "version": "0.2",
+  "seed": 20261215,
+  "instrument": "OpenAlex reference graph",
+  "N_works": 37,
+  "sampled_citations": 487,
+  "disclosed": 7,
+  "fieldwide_laundering_rate": 0.9856262833675564,
+  "disclosure_wilson95": [
+    0.006979603946806969,
+    0.02936939336719413
+  ],
+  "by_domain": {
+    "Antifungal resistance and susceptibility": {
+      "disc": 0,
+      "n": 4
+    },
+    "Microplastics and Plastic Pollution": {
+      "disc": 0,
+      "n": 28
+    },
+    "Liquid Crystal Research Advancements": {
+      "disc": 0,
+      "n": 0
+    },
+    "Alzheimer's disease research and treatments": {
+      "disc": 0,
+      "n": 2
+    },
+    "Neuroinflammation and Neurodegeneration Mechanisms": {
+      "disc": 3,
+      "n": 27
+    },
+    "Thermodynamic and Structural Properties of Metals and Alloys": {
+      "disc": 0,
+      "n": 12
+    },
+    "Epigenetics and DNA Methylation": {
+      "disc": 0,
+      "n": 13
+    },
+    "Internet of Things and AI": {
+      "disc": 0,
+      "n": 19
+    },
+    "Chromium effects and bioremediation": {
+      "disc": 0,
+      "n": 12
+    },
+    "AI in cancer detection": {
+      "disc": 0,
+      "n": 33
+    },
+    "Reproductive Health and Contraception": {
+      "disc": 0,
+      "n": 2
+    },
+    "SARS-CoV-2 and COVID-19 Research": {
+      "disc": 0,
+      "n": 2
+    },
+    "Indoor Air Quality and Microbial Exposure": {
+      "disc": 0,
+      "n": 54
+    },
+    "Inflammasome and immune disorders": {
+      "disc": 0,
+      "n": 10
+    },
+    "Natural Antidiabetic Agents Studies": {
+      "disc": 0,
+      "n": 7
+    },
+    "MicroRNA in disease regulation": {
+      "disc": 0,
+      "n": 4
+    },
+    "Hippo pathway signaling and YAP/TAZ": {
+      "disc": 2,
+      "n": 34
+    },
+    "Circular RNAs in diseases": {
+      "disc": 0,
+      "n": 6
+    },
+    "Vehicle Routing Optimization Methods": {
+      "disc": 0,
+      "n": 33
+    },
+    "Cell death mechanisms and regulation": {
+      "disc": 0,
+      "n": 6
+    },
+    "Plant-Microbe Interactions and Immunity": {
+      "disc": 0,
+      "n": 34
+    },
+    "Electrocatalysts for Energy Conversion": {
+      "disc": 0,
+      "n": 0
+    },
+    "Energy, Environment, Economic Growth": {
+      "disc": 0,
+      "n": 12
+    },
+    "Drug Transport and Resistance Mechanisms": {
+      "disc": 0,
+      "n": 6
+    },
+    "Kruppel-like factors research": {
+      "disc": 0,
+      "n": 2
+    },
+    "Ubiquitin and proteasome pathways": {
+      "disc": 0,
+      "n": 0
+    },
+    "Entrepreneurship Studies and Influences": {
+      "disc": 0,
+      "n": 9
+    },
+    "Adsorption and biosorption for pollutant removal": {
+      "disc": 0,
+      "n": 7
+    },
+    "COVID-19 diagnosis using AI": {
+      "disc": 0,
+      "n": 28
+    },
+    "Traditional Chinese Medicine Analysis": {
+      "disc": 0,
+      "n": 1
+    },
+    "Lanthanide and Transition Metal Complexes": {
+      "disc": 0,
+      "n": 5
+    },
+    "Spine and Intervertebral Disc Pathology": {
+      "disc": 0,
+      "n": 2
+    },
+    "Cancer, Hypoxia, and Metabolism": {
+      "disc": 2,
+      "n": 33
+    },
+    "Nanoplatforms for cancer theranostics": {
+      "disc": 0,
+      "n": 9
+    },
+    "Nitric Oxide and Endothelin Effects": {
+      "disc": 0,
+      "n": 8
+    },
+    "Mindfulness and Compassion Interventions": {
+      "disc": 0,
+      "n": 23
+    }
+  },
+  "rows": [
+    {
+      "W": "W4385357723",
+      "notice": "W7082002786",
+      "retraction_date": "2025-09-13",
+      "cited_total": 29,
+      "domain": "Antifungal resistance and susceptibility",
+      "post_cites_total": 4,
+      "sampled": 4,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2994854469",
+      "notice": "W4416119967",
+      "retraction_date": "2025-11-01",
+      "cited_total": 140,
+      "domain": "Microplastics and Plastic Pollution",
+      "post_cites_total": 28,
+      "sampled": 28,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2005691193",
+      "notice": "W3214094672",
+      "retraction_date": "2021-11-12",
+      "cited_total": 25,
+      "domain": "Liquid Crystal Research Advancements",
+      "post_cites_total": 0,
+      "sampled": 0,
+      "disclosed": 0,
+      "laundering_rate": null
+    },
+    {
+      "W": "W2625904262",
+      "notice": "W7165030918",
+      "retraction_date": "2026-06-12",
+      "cited_total": 73,
+      "domain": "Alzheimer's disease research and treatments",
+      "post_cites_total": 2,
+      "sampled": 2,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2922123514",
+      "notice": "W7125807523",
+      "retraction_date": "2026-01-27",
+      "cited_total": 478,
+      "domain": "Neuroinflammation and Neurodegeneration Mechanisms",
+      "post_cites_total": 27,
+      "sampled": 27,
+      "disclosed": 3,
+      "laundering_rate": 0.8888888888888888
+    },
+    {
+      "W": "W1980639858",
+      "notice": "W4242303142",
+      "retraction_date": "2009-09-01",
+      "cited_total": 21,
+      "domain": "Thermodynamic and Structural Properties of Metals and Alloys",
+      "post_cites_total": 12,
+      "sampled": 12,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W1999382524",
+      "notice": "W2086169299",
+      "retraction_date": "2015-03-09",
+      "cited_total": 66,
+      "domain": "Epigenetics and DNA Methylation",
+      "post_cites_total": 13,
+      "sampled": 13,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W4210875644",
+      "notice": "W4391230971",
+      "retraction_date": "2024-01-24",
+      "cited_total": 41,
+      "domain": "Internet of Things and AI",
+      "post_cites_total": 19,
+      "sampled": 19,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W4384206978",
+      "notice": "W4417518339",
+      "retraction_date": "2025-12-20",
+      "cited_total": 64,
+      "domain": "Chromium effects and bioremediation",
+      "post_cites_total": 12,
+      "sampled": 12,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W4391817781",
+      "notice": "W4414806009",
+      "retraction_date": "2025-10-01",
+      "cited_total": 68,
+      "domain": "AI in cancer detection",
+      "post_cites_total": 33,
+      "sampled": 33,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2790053361",
+      "notice": "W4311930701",
+      "retraction_date": "2022-12-19",
+      "cited_total": 21,
+      "domain": "Reproductive Health and Contraception",
+      "post_cites_total": 2,
+      "sampled": 2,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W3170142578",
+      "notice": "W4411032192",
+      "retraction_date": "2025-06-04",
+      "cited_total": 31,
+      "domain": "SARS-CoV-2 and COVID-19 Research",
+      "post_cites_total": 2,
+      "sampled": 2,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2063917031",
+      "notice": "W4232736564",
+      "retraction_date": "2000-06-01",
+      "cited_total": 56,
+      "domain": "Indoor Air Quality and Microbial Exposure",
+      "post_cites_total": 54,
+      "sampled": 54,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2081805051",
+      "notice": "W4255465418",
+      "retraction_date": "2015-07-01",
+      "cited_total": 21,
+      "domain": "Inflammasome and immune disorders",
+      "post_cites_total": 10,
+      "sampled": 10,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2035363830",
+      "notice": "W3071637958",
+      "retraction_date": "2020-08-18",
+      "cited_total": 20,
+      "domain": "Natural Antidiabetic Agents Studies",
+      "post_cites_total": 7,
+      "sampled": 7,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2766736294",
+      "notice": "W4214538857",
+      "retraction_date": "2022-03-01",
+      "cited_total": 21,
+      "domain": "MicroRNA in disease regulation",
+      "post_cites_total": 4,
+      "sampled": 4,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2781675089",
+      "notice": "W2790212872",
+      "retraction_date": "2018-03-01",
+      "cited_total": 35,
+      "domain": "Hippo pathway signaling and YAP/TAZ",
+      "post_cites_total": 34,
+      "sampled": 34,
+      "disclosed": 2,
+      "laundering_rate": 0.9411764705882353
+    },
+    {
+      "W": "W2978472926",
+      "notice": "W4365443276",
+      "retraction_date": "2023-04-12",
+      "cited_total": 35,
+      "domain": "Circular RNAs in diseases",
+      "post_cites_total": 6,
+      "sampled": 6,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W4283837014",
+      "notice": "W4391784866",
+      "retraction_date": "2024-02-13",
+      "cited_total": 72,
+      "domain": "Vehicle Routing Optimization Methods",
+      "post_cites_total": 33,
+      "sampled": 33,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2100049753",
+      "notice": "W4235320130",
+      "retraction_date": "2020-03-25",
+      "cited_total": 23,
+      "domain": "Cell death mechanisms and regulation",
+      "post_cites_total": 6,
+      "sampled": 6,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W1997963010",
+      "notice": "W4238332072",
+      "retraction_date": "2007-02-01",
+      "cited_total": 67,
+      "domain": "Plant-Microbe Interactions and Immunity",
+      "post_cites_total": 34,
+      "sampled": 34,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W3177302754",
+      "notice": "W7169011783",
+      "retraction_date": "2026-07-16",
+      "cited_total": 20,
+      "domain": "Electrocatalysts for Energy Conversion",
+      "post_cites_total": 0,
+      "sampled": 0,
+      "disclosed": 0,
+      "laundering_rate": null
+    },
+    {
+      "W": "W4390769232",
+      "notice": "W4416202715",
+      "retraction_date": "2025-09-01",
+      "cited_total": 34,
+      "domain": "Energy, Environment, Economic Growth",
+      "post_cites_total": 12,
+      "sampled": 12,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2908049419",
+      "notice": "W4417267881",
+      "retraction_date": "2025-01-01",
+      "cited_total": 38,
+      "domain": "Drug Transport and Resistance Mechanisms",
+      "post_cites_total": 6,
+      "sampled": 6,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W1985856283",
+      "notice": "W4414167339",
+      "retraction_date": "2025-09-13",
+      "cited_total": 56,
+      "domain": "Kruppel-like factors research",
+      "post_cites_total": 2,
+      "sampled": 2,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2021988583",
+      "notice": "W7165852755",
+      "retraction_date": "2026-06-26",
+      "cited_total": 22,
+      "domain": "Ubiquitin and proteasome pathways",
+      "post_cites_total": 0,
+      "sampled": 0,
+      "disclosed": 0,
+      "laundering_rate": null
+    },
+    {
+      "W": "W1967668571",
+      "notice": "W4386477361",
+      "retraction_date": "2023-09-06",
+      "cited_total": 61,
+      "domain": "Entrepreneurship Studies and Influences",
+      "post_cites_total": 9,
+      "sampled": 9,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W4391963537",
+      "notice": "W4416351207",
+      "retraction_date": "2025-11-18",
+      "cited_total": 28,
+      "domain": "Adsorption and biosorption for pollutant removal",
+      "post_cites_total": 7,
+      "sampled": 7,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W3135715469",
+      "notice": "W4387089811",
+      "retraction_date": "2023-01-01",
+      "cited_total": 82,
+      "domain": "COVID-19 diagnosis using AI",
+      "post_cites_total": 28,
+      "sampled": 28,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2969771884",
+      "notice": "W7124957995",
+      "retraction_date": "2026-01-19",
+      "cited_total": 29,
+      "domain": "Traditional Chinese Medicine Analysis",
+      "post_cites_total": 1,
+      "sampled": 1,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2991421308",
+      "notice": "W4289688864",
+      "retraction_date": "2022-08-01",
+      "cited_total": 21,
+      "domain": "Lanthanide and Transition Metal Complexes",
+      "post_cites_total": 5,
+      "sampled": 5,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2793087594",
+      "notice": "W4401793622",
+      "retraction_date": "2024-08-01",
+      "cited_total": 21,
+      "domain": "Spine and Intervertebral Disc Pathology",
+      "post_cites_total": 2,
+      "sampled": 2,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2139593382",
+      "notice": "W4387241443",
+      "retraction_date": "2023-10-02",
+      "cited_total": 251,
+      "domain": "Cancer, Hypoxia, and Metabolism",
+      "post_cites_total": 29,
+      "sampled": 29,
+      "disclosed": 1,
+      "laundering_rate": 0.9655172413793104
+    },
+    {
+      "W": "W4390099288",
+      "notice": "W7168249460",
+      "retraction_date": "2026-07-14",
+      "cited_total": 102,
+      "domain": "Nanoplatforms for cancer theranostics",
+      "post_cites_total": 9,
+      "sampled": 9,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2171411731",
+      "notice": "W4305082684",
+      "retraction_date": "2022-10-13",
+      "cited_total": 158,
+      "domain": "Nitric Oxide and Endothelin Effects",
+      "post_cites_total": 8,
+      "sampled": 8,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2016580965",
+      "notice": "W4408698343",
+      "retraction_date": "2025-03-21",
+      "cited_total": 105,
+      "domain": "Cancer, Hypoxia, and Metabolism",
+      "post_cites_total": 4,
+      "sampled": 4,
+      "disclosed": 1,
+      "laundering_rate": 0.75
+    },
+    {
+      "W": "W4387996225",
+      "notice": "W4412424234",
+      "retraction_date": "2025-07-15",
+      "cited_total": 38,
+      "domain": "Mindfulness and Compassion Interventions",
+      "post_cites_total": 23,
+      "sampled": 23,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    }
+  ],
+  "run_ts": "2026-12-15T13:27:27"
+}

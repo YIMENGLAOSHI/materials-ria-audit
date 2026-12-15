@@ -1,0 +1,191 @@
+{
+  "version": "0.1",
+  "source": "OpenAlex reference graph",
+  "N_retract": 20,
+  "sampled_citations": 1455,
+  "disclosed": 81,
+  "pooled_laundering_rate": 0.9443298969072165,
+  "rows": [
+    {
+      "W": "W2158048826",
+      "notice": "W4399740861",
+      "retraction_date": "2024-06-17",
+      "citing_after_total": 63,
+      "sampled": 63,
+      "disclosed": 2,
+      "laundering_rate": 0.9682539682539683
+    },
+    {
+      "W": "W3010930696",
+      "notice": "W4405805256",
+      "retraction_date": "2024-12-26",
+      "citing_after_total": 123,
+      "sampled": 80,
+      "disclosed": 3,
+      "laundering_rate": 0.9625
+    },
+    {
+      "W": "W2166000498",
+      "notice": "W2808192013",
+      "retraction_date": "2018-06-13",
+      "citing_after_total": 2046,
+      "sampled": 80,
+      "disclosed": 32,
+      "laundering_rate": 0.6
+    },
+    {
+      "W": "W3120387768",
+      "notice": "W4380154528",
+      "retraction_date": "2023-06-01",
+      "citing_after_total": 1592,
+      "sampled": 80,
+      "disclosed": 1,
+      "laundering_rate": 0.9875
+    },
+    {
+      "W": "W1966242613",
+      "notice": "W4385968360",
+      "retraction_date": "2023-08-18",
+      "citing_after_total": 896,
+      "sampled": 80,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2117847125",
+      "notice": "W4245876183",
+      "retraction_date": "2010-02-01",
+      "citing_after_total": 2420,
+      "sampled": 80,
+      "disclosed": 19,
+      "laundering_rate": 0.7625
+    },
+    {
+      "W": "W2075481535",
+      "notice": "W2921671520",
+      "retraction_date": "2006-03-15",
+      "citing_after_total": 3009,
+      "sampled": 80,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2035844407",
+      "notice": "W4385063938",
+      "retraction_date": "2023-07-20",
+      "citing_after_total": 139,
+      "sampled": 80,
+      "disclosed": 1,
+      "laundering_rate": 0.9875
+    },
+    {
+      "W": "W2144590229",
+      "notice": "W2989681839",
+      "retraction_date": "2019-03-06",
+      "citing_after_total": 1076,
+      "sampled": 80,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W4391247352",
+      "notice": "W7234103771",
+      "retraction_date": "2026-11-16",
+      "citing_after_total": 32,
+      "sampled": 32,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2135110328",
+      "notice": "W4241660060",
+      "retraction_date": "2007-10-25",
+      "citing_after_total": 1818,
+      "sampled": 80,
+      "disclosed": 16,
+      "laundering_rate": 0.8
+    },
+    {
+      "W": "W2108733083",
+      "notice": "W4253462658",
+      "retraction_date": "2015-11-01",
+      "citing_after_total": 726,
+      "sampled": 80,
+      "disclosed": 1,
+      "laundering_rate": 0.9875
+    },
+    {
+      "W": "W2087388196",
+      "notice": "W3035699274",
+      "retraction_date": "2020-06-09",
+      "citing_after_total": 210,
+      "sampled": 80,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2124536696",
+      "notice": "W4362578400",
+      "retraction_date": "2023-04-03",
+      "citing_after_total": 192,
+      "sampled": 80,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W4200470043",
+      "notice": "W4417292045",
+      "retraction_date": "2025-01-01",
+      "citing_after_total": 915,
+      "sampled": 80,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W1965827991",
+      "notice": "W4385618222",
+      "retraction_date": "2023-08-01",
+      "citing_after_total": 115,
+      "sampled": 80,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2801820474",
+      "notice": "W4392201075",
+      "retraction_date": "2024-02-27",
+      "citing_after_total": 411,
+      "sampled": 80,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2799345028",
+      "notice": "W7122402502",
+      "retraction_date": "2026-01-12",
+      "citing_after_total": 235,
+      "sampled": 80,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    },
+    {
+      "W": "W2116397695",
+      "notice": "W4388007121",
+      "retraction_date": "2023-10-01",
+      "citing_after_total": 59,
+      "sampled": 59,
+      "disclosed": 6,
+      "laundering_rate": 0.8983050847457628
+    },
+    {
+      "W": "W2107406322",
+      "notice": "W7205707958",
+      "retraction_date": "2026-09-01",
+      "citing_after_total": 21,
+      "sampled": 21,
+      "disclosed": 0,
+      "laundering_rate": 1.0
+    }
+  ],
+  "run_ts": "2026-12-15T13:19:42"
+}
