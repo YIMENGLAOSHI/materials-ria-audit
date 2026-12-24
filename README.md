@@ -29,7 +29,7 @@ python experiments/matbench/recompute.py --selfdemo
 python tools/recheck.py --check            # 实时复验 url/doi, 报 dead/overdue (CI 安全, 不写盘)
 python -m pytest tests -q
 ```
-> `claims_check.py` 的判据逻辑已委托给 [ria-lint](https://github.com/yimeng2026/ria-lint)（本仓保留材料案例夹具 / selftest / 权威图谱 / criteria 维护）。ANCHOR 回查注入本仓 `registry/anchors.json`。
+> `claims_check.py` 的判据逻辑已委托给 [ria-lint](https://github.com/YIMENGLAOSHI/ria-lint)（本仓保留材料案例夹具 / selftest / 权威图谱 / criteria 维护）。ANCHOR 回查注入本仓 `registry/anchors.json`。
 
 ## 新颖性与诚实边界
 - **不宣称首创**分层形式化保障：外部已有约定集 `math-commons/formalization-assurance`（FA-F1 错对象 / FA-F2 空虚）。本仓差异在**第三方对抗复算 + 跨域 + 反证即重算 + 审计其自我审计**。
@@ -53,7 +53,7 @@ tests/         test_criteria.py, test_recheck.py
 
 **查询与版本化**：`python tools/anchor_lookup.py <子串>` 或 `--resolve <URL/DOI>` 返回节点状态与结论（含 `stale` 过期标记，默认 url/doi 180 天重验）。`claims_check.py` 的 **RIA-J-ANCHOR** 已接该图谱：记录自带 `verified` 为空时自动回查 L0 状态（单一事实源）。当前 **46 节点**（新增 Light-Induced SC 组 6 节点：Fausti/Mitrano/Budden/Sentef/LaH10 论文 DOI + 1 领域级核验 finding，各带 flags+回执哈希）。
 
-**对外接口**：图谱已封装为独立 pip 包 [**ria-lint**](https://github.com/yimeng2026/ria-lint)（DOI [10.5281/zenodo.25180762](https://doi.org/10.5281/zenodo.25180762)）（离线零依赖，含 CLI + Python API）。安装：`pip install ria-lint` (PyPI)；用法：`ria-lint resolve <URL|DOI>` / `ria-lint find <Q>` / `ria-lint list` / `ria-lint meta`。姊妹仓 `evidence-schema` 通过派生镜像消费同一图谱（`tools/sync_anchors.py`）。
+**对外接口**：图谱已封装为独立 pip 包 [**ria-lint**](https://github.com/YIMENGLAOSHI/ria-lint)（DOI [10.5281/zenodo.25180762](https://doi.org/10.5281/zenodo.25180762)）（离线零依赖，含 CLI + Python API）。安装：`pip install ria-lint` (PyPI)；用法：`ria-lint resolve <URL|DOI>` / `ria-lint find <Q>` / `ria-lint list` / `ria-lint meta`。姊妹仓 `evidence-schema` 通过派生镜像消费同一图谱（`tools/sync_anchors.py`）。
 
 ## L0 · 自维护（`tools/recheck.py` + `.github/workflows/recheck.yml`）
 地基不能只靠人工复验。**每月 1 日 GitHub Action** 对全部 url/doi 节点实时复探并核对 `recheck_after`：
