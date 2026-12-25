@@ -1,5 +1,9 @@
 # materials-ria-audit
 
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-24 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/materials-ria-audit/commits/main) · **审计工具族**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 用**确定性、可复算、零依赖**的判据，审计材料科学里的公开主张与 GitHub 仓库——把 TOE-SYLVA 形式化审计中提炼的"替身对象 / 前提偷渡"教训，外推到材料榜单与超导主张。隶属 RIA（Research Integrity Assessment）研究线，与 `evidence-schema` 判据组同构并扩展。
 
 ## 判据（`tools/claims_check.py`）
