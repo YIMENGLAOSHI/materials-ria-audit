@@ -1,6 +1,44 @@
 {
   "repo": "materials-ria-audit",
-  "protocols_version": "v0.2.0",
-  "note": "对外宣称的量化结论逐条登记；pass@k/pass^k/CI 见 EVAL-005，multiplicity/power/I2/leak 见 STAT-006。空数组表示本仓当前无量化对外结论。",
-  "claims": []
+  "protocols_version": "v0.4.2",
+  "note": "本仓已有自己的 registry/claims/*.claim.json 与 registry/criteria.json，是权威台账。此处为门禁桥接，不复制其内容；数字逐字取自 results/ 与 registry/。",
+  "claims": [
+    {
+      "id": "laundering-random-98.6",
+      "kind": "quant_claim",
+      "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
+      "source_date": "2026-12-15",
+      "value": 98.6,
+      "unit": "%",
+      "reconciled": true,
+      "derivation": "37 篇撤稿论文 / 487 条撤稿后引用 / 7 条披露；披露率 1.4%，Wilson 95% CI 0.7–2.9%（第 19 行）",
+      "can_be_quoted": true,
+      "quote_scope": "对外可引用，必须同时给出 487 条引用基数与 Wilson 区间；不得只引 98.6%"
+    },
+    {
+      "id": "laundering-upper-6.6",
+      "kind": "quant_claim",
+      "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
+      "source_date": "2026-12-15",
+      "value": 6.6,
+      "unit": "%",
+      "reconciled": true,
+      "derivation": "合并 783 条引用 / 52 条披露，过近似；把任何提及撤稿词都算作致谢（第 36、38 行）",
+      "can_be_quoted": true,
+      "quote_scope": "上界口径，引用时必须标注「高估」；对应结论为真实非披露 ≥93%"
+    },
+    {
+      "id": "cps-0.912-leaderboard",
+      "kind": "quant_claim",
+      "evidence": "registry/claims/kairos-prophet.claim.json",
+      "source_date": "2026-12-14",
+      "value": 0.912,
+      "unit": "CPS",
+      "reconciled": true,
+      "derivation": "本仓 registry 台账记载 score=0.912，与次名 0.908 差 0.44% < 0.5%；榜单为持续更新的自评/相对排名，非独立复现",
+      "can_be_quoted": false,
+      "note": "登记为不可引用：登顶结论依赖厂商自评榜单且领先幅度在 0.5% 内，不构成稳定领先"
+    }
+  ],
+  "unregistered_note": "其余候选（KAIROS 降 56.6%/62% 厂商自报、学科分层 100% 等）保留在 claims-todo.md，未登记即对外不构成结论。"
 }
