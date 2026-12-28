@@ -12,8 +12,8 @@
 
 ## 扫描范围
 
-本次扫描 7 个 Markdown 文件、10 个表格/JSON 台账文件，共命中 18 条量化表述候选
-（Markdown 18 条，台账 0 条）。
+本次扫描 7 个 Markdown 文件、10 个表格/JSON 台账文件，共命中 19 条量化表述候选
+（Markdown 18 条，台账 1 条）。
 
 台账也算候选，是因为**宣称为不因换了文件格式就不算宣称**。把数字写进 `ledger/*.csv`
 或 `registry/*.json` 不会让它消失，只会让只扫 Markdown 的工具漏掉它。
@@ -38,6 +38,7 @@
 | `results/RETRACTION_LAUNDERING_STUDY.md:38` | Markdown | stat_test | pct | **结论**：即便把任何“提及撤稿词”都算作致谢（高估），总披露也只有 **6.6%（上界）**，真实非披露 **≥ 93%** 稳健成立。引用层 1.4% 只是更严口径；两种口径同一结... |
 | `results/RETRACTION_LAUNDERING_STUDY.md:41` | Markdown | stat_test | pct | 仪器能测到非零披露（最高被引集里地中海饮食撤稿披露率 40%、多例 20–24%），证明 N∈referenced_works 的连接在存在时能被检出。故低披露率是**测得值**，非结构... |
 | `results/RETRACTION_LAUNDERING_STUDY.md:45` | Markdown | agent_eval | pct | 2. OpenAlex 参考文献召回 < 100%；通告须为可解析 work。 |
+| `registry/claims/kairos-prophet.claim.json:claims/2` | 台账 | stat_test | pct,field:text | 近200万训练集未见组成测试中能量误差较对照最优降 56.6%; 103 材料热导率误差降约 62% |
 
 
 ## 怎么处理每一条
@@ -77,5 +78,5 @@
 
 ## 当前状态
 
-18 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
+19 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
 
