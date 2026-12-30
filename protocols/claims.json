@@ -78,6 +78,39 @@
       "derivation": "本仓 registry 台账记载 score=0.912，与次名 0.908 差 0.44% < 0.5%；榜单为持续更新的自评/相对排名，非独立复现",
       "can_be_quoted": false,
       "note": "登记为不可引用：登顶结论依赖厂商自评榜单且领先幅度在 0.5% 内，不构成稳定领先"
+    },
+    {
+      "id": "laundering-random-vs-control-gap",
+      "kind": "stat_test",
+      "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
+      "source_date": "2026-12-15",
+      "multiplicity": {
+        "method": "none",
+        "n_tests": 1
+      },
+      "power": {
+        "n_per_group": 487,
+        "mde": 2.0,
+        "note": "两臂不等（随机样本 487、对照集 1455），n_per_group 记较小臂；MDE 2pp 为本仓声明值，原文未给"
+      },
+      "leak_status": "answered",
+      "stat_report": {
+        "alpha": 0.05,
+        "point": 4.1296,
+        "mde_abs": 2.0,
+        "ci": {
+          "method": "Newcombe hybrid score",
+          "level": 0.95,
+          "lower": 2.2902,
+          "upper": 5.6247
+        },
+        "test": {
+          "name": "two-proportion z (pooled)",
+          "statistic": 3.7926,
+          "p_value": 0.000149
+        }
+      },
+      "note": "两比例比较：对照集披露率 81/1455=5.567% 减随机样本 7/487=1.437%，差 4.1296pp，Newcombe 95% CI [2.2902, 5.6247]pp，z=3.7926，p=1.49e-4；方向与原文第 22 行「大案关注度高，故对照集低估全领域程度」一致。全部数字为本仓按两行计数复算，原文只给两个点估计与各自 Wilson 区间。限制：引用按撤稿论文聚簇（随机样本 37 篇、对照集 20 篇），逐论文计数未落盘，此处用 i.i.d. 合并标准误，p 值偏乐观；Fisher 精确 p=4.32e-5 同样假设独立，不能替代聚簇校正。详见 docs/108。"
     }
   ],
   "unregistered_note": "其余候选未登记：KAIROS 降 56.6%/62% 为厂商自报、同行评审状态未明；学科分层 100%/88–94% 是分层分布而非单值结论；第 28–36 行 6 篇子样定标表逐 DOI 行只是子样明细，其合并值 6.6% 已由 laundering-upper-6.6 承载；registry/claims/kairos-prophet.claim.json 是被审计对象的主张档案，不是本仓结果台账。未登记即对外不构成结论，清单保留在 claims-todo.md。"
