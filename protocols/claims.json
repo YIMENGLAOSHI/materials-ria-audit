@@ -1,117 +1,124 @@
 {
-  "repo": "materials-ria-audit",
-  "protocols_version": "v0.4.2",
-  "note": "本仓已有自己的 registry/claims/*.claim.json 与 registry/criteria.json，是权威台账。此处为门禁桥接，不复制其内容；数字逐字取自 results/ 与 registry/。",
-  "claims": [
-    {
-      "id": "laundering-random-98.6",
-      "kind": "quant_claim",
-      "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
-      "source_date": "2026-12-15",
-      "value": 98.6,
-      "unit": "%",
-      "reconciled": true,
-      "derivation": "37 篇撤稿论文 / 487 条撤稿后引用 / 7 条披露；披露率 1.4%，Wilson 95% CI 0.7–2.9%（第 19 行）",
-      "can_be_quoted": true,
-      "quote_scope": "对外可引用，必须同时给出 487 条引用基数与 Wilson 区间；不得只引 98.6%",
-      "proportion": {
-        "k": 7,
-        "n": 487,
-        "maps_to_value": "complement",
-        "ci_on": "rate",
-        "ci_method": "wilson",
-        "ci95": [
-          0.7,
-          2.9
-        ]
-      }
+ "repo": "materials-ria-audit",
+ "protocols_version": "v0.4.2",
+ "note": "本仓已有自己的 registry/claims/*.claim.json 与 registry/criteria.json，是权威台账。此处为门禁桥接，不复制其内容；数字逐字取自 results/ 与 registry/。",
+ "claims": [
+  {
+   "id": "laundering-random-98.6",
+   "kind": "quant_claim",
+   "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
+   "source_date": "2026-12-15",
+   "value": 98.6,
+   "unit": "%",
+   "reconciled": true,
+   "derivation": "37 篇撤稿论文 / 487 条撤稿后引用 / 7 条披露；披露率 1.4%，Wilson 95% CI 0.7–2.9%（第 19 行）",
+   "can_be_quoted": true,
+   "quote_scope": "对外可引用，必须同时给出 487 条引用基数与 Wilson 区间；不得只引 98.6%",
+   "proportion": {
+    "k": 7,
+    "n": 487,
+    "maps_to_value": "complement",
+    "ci_on": "rate",
+    "ci_method": "wilson",
+    "ci95": [
+     0.7,
+     2.9
+    ]
+   }
+  },
+  {
+   "id": "laundering-upper-6.6",
+   "kind": "quant_claim",
+   "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
+   "source_date": "2026-12-15",
+   "value": 6.6,
+   "unit": "%",
+   "reconciled": true,
+   "derivation": "合并 783 条引用 / 52 条披露，过近似；把任何提及撤稿词都算作致谢（第 36、38 行）",
+   "can_be_quoted": true,
+   "quote_scope": "上界口径，引用时必须标注「高估」；对应结论为真实非披露 ≥93%",
+   "proportion": {
+    "k": 52,
+    "n": 783,
+    "maps_to_value": "direct",
+    "ci_on": "rate"
+   }
+  },
+  {
+   "id": "laundering-control-94.4",
+   "kind": "quant_claim",
+   "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
+   "source_date": "2026-12-15",
+   "value": 94.4,
+   "unit": "%",
+   "reconciled": true,
+   "derivation": "最高被引对照集：20 篇撤稿论文 / 1455 条撤稿后引用 / 81 条披露，披露率 5.6%，Wilson 95% CI 4.5–6.9%（第 20 行）",
+   "can_be_quoted": true,
+   "quote_scope": "对照组，非全领域估计：必须同附 1455 条基数与 Wilson 区间，并说明随机样本 98.6% 更高（第 22 行：大案关注度高，故对照集低估全领域程度）。不得把 94.4% 当作全领域洗白率或上限引用，它反而是一个偏低的对照值",
+   "proportion": {
+    "k": 81,
+    "n": 1455,
+    "maps_to_value": "complement",
+    "ci_on": "rate",
+    "ci_method": "wilson",
+    "ci95": [
+     4.5,
+     6.9
+    ]
+   }
+  },
+  {
+   "id": "cps-0.912-leaderboard",
+   "kind": "quant_claim",
+   "evidence": "registry/claims/kairos-prophet.claim.json",
+   "source_date": "2026-12-14",
+   "value": 0.912,
+   "unit": "CPS",
+   "reconciled": true,
+   "derivation": "本仓 registry 台账记载 score=0.912，与次名 0.908 差 0.44% < 0.5%；榜单为持续更新的自评/相对排名，非独立复现",
+   "can_be_quoted": false,
+   "note": "登记为不可引用：登顶结论依赖厂商自评榜单且领先幅度在 0.5% 内，不构成稳定领先"
+  },
+  {
+   "id": "laundering-random-vs-control-gap",
+   "kind": "stat_test",
+   "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
+   "source_date": "2026-12-15",
+   "multiplicity": {
+    "method": "none",
+    "n_tests": 1
+   },
+   "power": {
+    "n_per_group": 487,
+    "mde": 2.0,
+    "note": "两臂不等（随机样本 487、对照集 1455），n_per_group 记较小臂；MDE 2pp 为本仓声明值，原文未给"
+   },
+   "leak_status": "answered",
+   "stat_report": {
+    "alpha": 0.05,
+    "point": 4.1296,
+    "mde_abs": 2.0,
+    "ci": {
+     "method": "Newcombe hybrid score",
+     "level": 0.95,
+     "lower": 2.2902,
+     "upper": 5.6247
     },
-    {
-      "id": "laundering-upper-6.6",
-      "kind": "quant_claim",
-      "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
-      "source_date": "2026-12-15",
-      "value": 6.6,
-      "unit": "%",
-      "reconciled": true,
-      "derivation": "合并 783 条引用 / 52 条披露，过近似；把任何提及撤稿词都算作致谢（第 36、38 行）",
-      "can_be_quoted": true,
-      "quote_scope": "上界口径，引用时必须标注「高估」；对应结论为真实非披露 ≥93%",
-      "proportion": {
-        "k": 52,
-        "n": 783,
-        "maps_to_value": "direct",
-        "ci_on": "rate"
-      }
-    },
-    {
-      "id": "laundering-control-94.4",
-      "kind": "quant_claim",
-      "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
-      "source_date": "2026-12-15",
-      "value": 94.4,
-      "unit": "%",
-      "reconciled": true,
-      "derivation": "最高被引对照集：20 篇撤稿论文 / 1455 条撤稿后引用 / 81 条披露，披露率 5.6%，Wilson 95% CI 4.5–6.9%（第 20 行）",
-      "can_be_quoted": true,
-      "quote_scope": "对照组，非全领域估计：必须同附 1455 条基数与 Wilson 区间，并说明随机样本 98.6% 更高（第 22 行：大案关注度高，故对照集低估全领域程度）。不得把 94.4% 当作全领域洗白率或上限引用，它反而是一个偏低的对照值",
-      "proportion": {
-        "k": 81,
-        "n": 1455,
-        "maps_to_value": "complement",
-        "ci_on": "rate",
-        "ci_method": "wilson",
-        "ci95": [
-          4.5,
-          6.9
-        ]
-      }
-    },
-    {
-      "id": "cps-0.912-leaderboard",
-      "kind": "quant_claim",
-      "evidence": "registry/claims/kairos-prophet.claim.json",
-      "source_date": "2026-12-14",
-      "value": 0.912,
-      "unit": "CPS",
-      "reconciled": true,
-      "derivation": "本仓 registry 台账记载 score=0.912，与次名 0.908 差 0.44% < 0.5%；榜单为持续更新的自评/相对排名，非独立复现",
-      "can_be_quoted": false,
-      "note": "登记为不可引用：登顶结论依赖厂商自评榜单且领先幅度在 0.5% 内，不构成稳定领先"
-    },
-    {
-      "id": "laundering-random-vs-control-gap",
-      "kind": "stat_test",
-      "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
-      "source_date": "2026-12-15",
-      "multiplicity": {
-        "method": "none",
-        "n_tests": 1
-      },
-      "power": {
-        "n_per_group": 487,
-        "mde": 2.0,
-        "note": "两臂不等（随机样本 487、对照集 1455），n_per_group 记较小臂；MDE 2pp 为本仓声明值，原文未给"
-      },
-      "leak_status": "answered",
-      "stat_report": {
-        "alpha": 0.05,
-        "point": 4.1296,
-        "mde_abs": 2.0,
-        "ci": {
-          "method": "Newcombe hybrid score",
-          "level": 0.95,
-          "lower": 2.2902,
-          "upper": 5.6247
-        },
-        "test": {
-          "name": "two-proportion z (pooled)",
-          "statistic": 3.7926,
-          "p_value": 0.000149
-        }
-      },
-      "note": "两比例比较：对照集披露率 81/1455=5.567% 减随机样本 7/487=1.437%，差 4.1296pp，Newcombe 95% CI [2.2902, 5.6247]pp，z=3.7926，p=1.49e-4；方向与原文第 22 行「大案关注度高，故对照集低估全领域程度」一致。全部数字为本仓按两行计数复算，原文只给两个点估计与各自 Wilson 区间。限制：引用按撤稿论文聚簇（随机样本 37 篇、对照集 20 篇），逐论文计数未落盘，此处用 i.i.d. 合并标准误，p 值偏乐观；Fisher 精确 p=4.32e-5 同样假设独立，不能替代聚簇校正。详见 docs/108。"
+    "test": {
+     "name": "two-proportion z (pooled)",
+     "statistic": 3.7926,
+     "p_value": 0.000149
     }
-  ],
-  "unregistered_note": "其余候选未登记：KAIROS 降 56.6%/62% 为厂商自报、同行评审状态未明；学科分层 100%/88–94% 是分层分布而非单值结论；第 28–36 行 6 篇子样定标表逐 DOI 行只是子样明细，其合并值 6.6% 已由 laundering-upper-6.6 承载；registry/claims/kairos-prophet.claim.json 是被审计对象的主张档案，不是本仓结果台账。未登记即对外不构成结论，清单保留在 claims-todo.md。"
+   },
+   "note": "两比例比较：对照集披露率 81/1455=5.567% 减随机样本 7/487=1.437%，差 4.1296pp，Newcombe 95% CI [2.2902, 5.6247]pp，z=3.7926，p=1.49e-4；方向与原文第 22 行「大案关注度高，故对照集低估全领域程度」一致。全部数字为本仓按两行计数复算，原文只给两个点估计与各自 Wilson 区间。限制：引用按撤稿论文聚簇（随机样本 37 篇、对照集 20 篇），逐论文计数未落盘，此处用 i.i.d. 合并标准误，p 值偏乐观；Fisher 精确 p=4.32e-5 同样假设独立，不能替代聚簇校正。详见 docs/108。",
+   "independence": {
+    "unit": "论文",
+    "n_units": 57,
+    "n_obs": 1942,
+    "n_units_note": "随机样本 37 篇 + 对照集 20 篇；两臂簇数（37/20）与平均簇大小（13.16/72.75）不同，本条按整体平均簇大小 34.07 做近似，未落盘逐论文引用数",
+    "icc_reference": "知乎《整群抽样忽略设计效应，为什么400个样本只顶得上23个？》：ICC>0.1 即值得处理；按机构/地理单元整群抽样 ICC 0.3-0.7 属常规区间"
+   }
+  }
+ ],
+ "unregistered_note": "其余候选未登记：KAIROS 降 56.6%/62% 为厂商自报、同行评审状态未明；学科分层 100%/88–94% 是分层分布而非单值结论；第 28–36 行 6 篇子样定标表逐 DOI 行只是子样明细，其合并值 6.6% 已由 laundering-upper-6.6 承载；registry/claims/kairos-prophet.claim.json 是被审计对象的主张档案，不是本仓结果台账。未登记即对外不构成结论，清单保留在 claims-todo.md。"
 }
