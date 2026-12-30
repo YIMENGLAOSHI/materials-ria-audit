@@ -28,6 +28,18 @@
       "quote_scope": "上界口径，引用时必须标注「高估」；对应结论为真实非披露 ≥93%"
     },
     {
+      "id": "laundering-control-94.4",
+      "kind": "quant_claim",
+      "evidence": "results/RETRACTION_LAUNDERING_STUDY.md",
+      "source_date": "2026-12-15",
+      "value": 94.4,
+      "unit": "%",
+      "reconciled": true,
+      "derivation": "最高被引对照集：20 篇撤稿论文 / 1455 条撤稿后引用 / 81 条披露，披露率 5.6%，Wilson 95% CI 4.5–6.9%（第 20 行）",
+      "can_be_quoted": true,
+      "quote_scope": "对照组，非全领域估计：必须同附 1455 条基数与 Wilson 区间，并说明随机样本 98.6% 更高（第 22 行：大案关注度高，故对照集低估全领域程度）。不得把 94.4% 当作全领域洗白率或上限引用，它反而是一个偏低的对照值"
+    },
+    {
       "id": "cps-0.912-leaderboard",
       "kind": "quant_claim",
       "evidence": "registry/claims/kairos-prophet.claim.json",
@@ -40,5 +52,5 @@
       "note": "登记为不可引用：登顶结论依赖厂商自评榜单且领先幅度在 0.5% 内，不构成稳定领先"
     }
   ],
-  "unregistered_note": "其余候选（KAIROS 降 56.6%/62% 厂商自报、学科分层 100% 等）保留在 claims-todo.md，未登记即对外不构成结论。"
+  "unregistered_note": "其余候选未登记：KAIROS 降 56.6%/62% 为厂商自报、同行评审状态未明；学科分层 100%/88–94% 是分层分布而非单值结论；第 28–36 行 6 篇子样定标表逐 DOI 行只是子样明细，其合并值 6.6% 已由 laundering-upper-6.6 承载；registry/claims/kairos-prophet.claim.json 是被审计对象的主张档案，不是本仓结果台账。未登记即对外不构成结论，清单保留在 claims-todo.md。"
 }
