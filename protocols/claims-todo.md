@@ -1,7 +1,11 @@
 # claims 待登记清单（自动扫描，非结论）
 
-本文件由 `frontier-watch/tools/claim_scan.py` 生成。
+本文件由 `frontier-watch/tools/claim_scan.py` **v0.8.3** 生成，扫描日 2027-01-02。
+本次参数：`max_files=14, max_tables=20, schema=on`
 **它不是结论，也不判定真伪**——只是把带数字的表述摆出来，让作者决定哪些要登记。
+
+> 版本行的用途：扫描规则变更会改变候选集合（v0.8.2 补量级信号时 13 仓 131 → 160）。
+> 清单若由旧版生成，它列出的候选就不完整，而**未列出的数字无法被审阅**。
 
 ## 为什么要有这一步
 
@@ -12,16 +16,24 @@
 
 ## 扫描范围
 
-本次扫描 7 个 Markdown 文件、10 个表格/JSON 台账文件，共命中 19 条量化表述候选
-（Markdown 18 条，台账 1 条）。
+本次扫描 8 个 Markdown 文件、10 个表格/JSON 台账文件，共命中 27 条量化表述候选
+（Markdown 26 条，台账 1 条）。
 
 台账也算候选，是因为**宣称为不因换了文件格式就不算宣称**。把数字写进 `ledger/*.csv`
 或 `registry/*.json` 不会让它消失，只会让只扫 Markdown 的工具漏掉它。
 
 | 位置 | 来源 | 建议 kind | 信号 | 摘录 |
 |---|---|---|---|---|
-| `experiments/prophet/KAIROS_PROPHET.md:3` | Markdown | stat_test | pct | **主张**：Prophet-OAME-MBD 以 CPS 0.912 登顶 Matbench Discovery 综合榜第一；"2.1 亿构型 ELEMENTA"；近 200 万未见组... |
+| `experiments/prophet/KAIROS_PROPHET.md:3` | Markdown | stat_test | pct,magnitude | **主张**：Prophet-OAME-MBD 以 CPS 0.912 登顶 Matbench Discovery 综合榜第一；"2.1 亿构型 ELEMENTA"；近 200 万未见组... |
+| `experiments/prophet/KAIROS_PROPHET.md:10` | Markdown | stat_test | magnitude | \| RIA-J-BENCHLEAK \| 以 CPS 0.912 公开基准综合分作"登顶第一"标题，未声明 ELEMENTA(2.1亿) 与 Matbench Discovery/WB... |
 | `experiments/prophet/KAIROS_PROPHET.md:16` | Markdown | stat_test | pct | **诚实边界**：CPS 0.912 与次名 0.908 差 <0.5%，为持续更新的相对排名；"降 56.6%/62%"为厂商自报、同行评审状态未明。判据只判**披露/主张-证据一致性... |
+| `results/CLUSTER_ROBUST.md:27` | Markdown | stat_test | pct | \| 随机样本 \| 37 \| 487 \| 7 \| 1.4374% \| 0.005394 \| 0.007326 \| ×1.358 \| 1.8448 \| 13.16 \| ... |
+| `results/CLUSTER_ROBUST.md:28` | Markdown | stat_test | pct | \| 对照集（最高被引） \| 20 \| 1455 \| 81 \| 5.5670% \| 0.006011 \| 0.025758 \| ×4.285 \| 18.3622 \| 7... |
+| `results/CLUSTER_ROBUST.md:29` | Markdown | stat_test | pct | \| 全文定标（过近似） \| 6 \| 783 \| 52 \| 6.6411% \| 0.008899 \| 0.011475 \| ×1.290 \| 1.6628 \| 130.... |
+| `results/CLUSTER_ROBUST.md:31` | Markdown | stat_test | mult | 对照集的簇内相关是随机样本的 3.5 倍：每篇平均 72.75 条引用，且披露集中在少数几篇上。 |
+| `results/CLUSTER_ROBUST.md:50` | Markdown | stat_test | pct | 因此 `RETRACTION_LAUNDERING_STUDY.md` 第 22 行「随机样本更高（98.6% > 94.4%），符合预期：大案关注度略高，故对照集**低估**了全领域程... |
+| `results/CLUSTER_ROBUST.md:52` | Markdown | stat_test | pct | **没有变的部分**：两侧洗白率各自极高（98.6%、94.4%）是各自的单侧估计；「真实非披露 ≥93%」由上界 6.6%（783/52，过近似）承担。更正只涉及「对照集低估」这一句。 |
+| `results/CLUSTER_ROBUST.md:56` | Markdown | agent_eval | pct | 57 篇合并算：g=57、n=1942、m̄=34.07、p=4.5314%，得 deff=16.64、rho=0.4729。这个数比两侧任何一个都大，因为组间差异（4.1296pp）被... |
 | `results/RETRACTION_LAUNDERING_STUDY.md:7` | Markdown | stat_test | pct | 对撤稿论文的引用中，在撤稿**之后**发生、且**引用了撤稿通告**（即对读者披露撤稿）的比例，随机样本下仅 **1.4%**——即 **98.6% 的撤稿后引用“洗白”了该来源**。 |
 | `results/RETRACTION_LAUNDERING_STUDY.md:17` | Markdown | stat_test | pct | \| 估计 \| 撤稿论文数 \| 撤稿后引用(抽样) \| 披露数 \| **洗白率** \| 披露 Wilson 95% CI \| |
 | `results/RETRACTION_LAUNDERING_STUDY.md:19` | Markdown | stat_test | pct | \| 全领域（seeded 随机样本） \| 37 \| 487 \| 7 \| **98.6%** \| 0.7% – 2.9% \| |
@@ -38,7 +50,7 @@
 | `results/RETRACTION_LAUNDERING_STUDY.md:38` | Markdown | stat_test | pct | **结论**：即便把任何“提及撤稿词”都算作致谢（高估），总披露也只有 **6.6%（上界）**，真实非披露 **≥ 93%** 稳健成立。引用层 1.4% 只是更严口径；两种口径同一结... |
 | `results/RETRACTION_LAUNDERING_STUDY.md:41` | Markdown | stat_test | pct | 仪器能测到非零披露（最高被引集里地中海饮食撤稿披露率 40%、多例 20–24%），证明 N∈referenced_works 的连接在存在时能被检出。故低披露率是**测得值**，非结构... |
 | `results/RETRACTION_LAUNDERING_STUDY.md:45` | Markdown | agent_eval | pct | 2. OpenAlex 参考文献召回 < 100%；通告须为可解析 work。 |
-| `registry/claims/kairos-prophet.claim.json:claims/2` | 台账 | stat_test | pct,field:text | 近200万训练集未见组成测试中能量误差较对照最优降 56.6%; 103 材料热导率误差降约 62% |
+| `registry/claims/kairos-prophet.claim.json:claims/2` | 台账 | stat_test | pct,magnitude,field:text | 近200万训练集未见组成测试中能量误差较对照最优降 56.6%; 103 材料热导率误差降约 62% |
 
 
 ## 怎么处理每一条
@@ -78,5 +90,5 @@
 
 ## 当前状态
 
-19 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
+27 条候选，**均未登记**。在登记之前，本仓的量化结论对外不成立。
 
